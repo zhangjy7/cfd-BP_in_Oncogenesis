@@ -110,15 +110,15 @@ colnames(chrN_genes)=c('chromosome_name','ensembl_gene_id', 'uniprot_gn_symbol',
 write.csv(chrN_genes, 'Gene_info.csv', quote = F, col.names = F, row.names = F)
 
 
-Gene_info = read.csv('/Volumes/InMoLab/TCGA\ data/Analysis/Gene_info.csv')
-Gene_coord1= read.csv('/Volumes/InMoLab/TCGA\ data/Original\ Data/GO_annotation/Gene_coord.csv')
+Gene_info = read.csv('Gene_info.csv')
+Gene_coord1= read.csv('Gene_coord.csv')
 external_gene_name = Gene_coord$ensembl_gene_id
 tmp = match(external_gene_name,Gene_info$ensembl_gene_id)
 Gene_coord = cbind(Gene_coord,Gene_info$external_gene_name[tmp])
 write.csv(Gene_coord, 'Gene_coord.csv', quote = F, col.names = T, row.names = F)
 
 #### Make microRNA list #####
-mirRNA = read.csv('/Volumes/InMoLab/TCGA\ data/Original\ Data/GO_annotation/mirRNA_mirbase.txt',sep = '\t',header = FALSE,skip = 13)
+mirRNA = read.csv('mirRNA_mirbase.txt',sep = '\t',header = FALSE,skip = 13)
 tmp = which(mirRNA[,2]=='miRNA_primary_transcript')
 mirRNA = mirRNA[tmp,]
 mirRNA_name = mirRNA[,6]
@@ -135,16 +135,16 @@ mirRNA_name2 = c('mirRNA_name',mirRNA_name2)
 write.csv(mirRNA_name2, 'mirRNA_names.txt', quote = F, col.names = F, row.names = F)
 
 #### Generate GO_human RNA + protein list for 2021 updated #####
-Gene_info = read.csv('/Volumes/InMoLab/TCGA\ data/Analysis/Gene_info.csv')
+Gene_info = read.csv('Gene_info.csv')
 
-GO_protein = read.csv('/Volumes/InMoLab/TCGA\ data/Original\ Data/GO_annotation/goa_human.gaf',sep = '\t',header = T,skip = 13)
+GO_protein = read.csv('goa_human.gaf',sep = '\t',header = T,skip = 13)
 GO_protein_BP = GO_protein[which(GO_protein$Qualifier=='involved_in'),]
-GO_rna = read.csv('/Volumes/InMoLab/TCGA\ data/Original\ Data/GO_annotation/goa_human_rna.gaf',sep = '\t',header = T,skip = 9)
+GO_rna = read.csv('goa_human_rna.gaf',sep = '\t',header = T,skip = 9)
 GO_rna_BP = GO_rna[which(GO_rna$Qualifier=='involved_in'),]
 
-# GO_protein = read.csv('/Volumes/InMoLab/TCGA\ data/Original\ Data/GO_annotation/goa_human2019.gaf',sep = '\t',header = T,skip = 31)
+# GO_protein = read.csv('goa_human2019.gaf',sep = '\t',header = T,skip = 31)
 # GO_protein_BP = GO_protein[which((GO_protein$Aspect=='P')&(GO_protein$Qualifier=='')),]
-# GO_rna = read.csv('/Volumes/InMoLab/TCGA\ data/Original\ Data/GO_annotation/goa_human_rna2019.gaf',sep = '\t',header = T,skip = 15)
+# GO_rna = read.csv('goa_human_rna2019.gaf',sep = '\t',header = T,skip = 15)
 # GO_rna_BP = GO_rna[which((GO_rna$Aspect=='P')&(GO_rna$Qualifier=='')),]
 
 DB_Object_ID = rep('na',nrow(GO_rna_BP))
@@ -192,10 +192,10 @@ for (ii in 2:length(rna_mir)) {
 }
 GO_human_ENSG_P[(nrow(GO_protein_BP)+1):(nrow(GO_protein_BP)+nrow(GO_rna_BP)),] = as.matrix(rna_tmp)
 
-write.table(GO_human_ENSG_P, '/Volumes/InMoLab/TCGA\ data/Original\ Data/GO_annotation/GO_human_ENSG_P.txt', quote = F, col.names = T, row.names = F,sep = ';')
+write.table(GO_human_ENSG_P, 'GO_human_ENSG_P.txt', quote = F, col.names = T, row.names = F,sep = ';')
 
-GO_human_ENSG_P = read.csv('/Volumes/InMoLab/TCGA\ data/Original\ Data/GO_annotation/GO_human_ENSG_P2019.txt',header = T,sep = ';')
-GO_human_ENSG_P2 = read.csv('/Volumes/InMoLab/TCGA\ data/Original\ Data/GO_annotation/GO_human_UPort_ENSG_P2019.txt',header = F,sep = ';')
+GO_human_ENSG_P = read.csv('GO_human_ENSG_P2019.txt',header = T,sep = ';')
+GO_human_ENSG_P2 = read.csv('GO_human_UPort_ENSG_P2019.txt',header = F,sep = ';')
 
 GO_all = unique(GO_human_ENSG_P$GO)
 a = 0
@@ -212,7 +212,7 @@ for (GO in GO_all) {
   }
 }
 
-GO_def = read.csv('/Volumes/InMoLab/TCGA\ data/Original\ Data/GO_annotation/GO_Def.txt',header = T,sep = '\t')
+GO_def = read.csv('GO_Def.txt',header = T,sep = '\t')
 GO_name = rep('na',nrow(GO_human_ENSG_P))
 for (ii in 1:nrow(GO_human_ENSG_P)) {
   tmp = which(GO_def$GO_ID==GO_human_ENSG_P$GO)
@@ -221,7 +221,7 @@ for (ii in 1:nrow(GO_human_ENSG_P)) {
 GO_human_ENSG_P = cbind(GO_name, GO_human_ENSG_P)
 
 ## for obtain genes in specific GO #####
-GO_human_ENSG_P = read.csv('/Volumes/InMoLab/TCGA\ data/Original\ Data/GO_annotation/GO_human_ENSG_P2019.txt',header = T,sep = ';')
+GO_human_ENSG_P = read.csv('GO_human_ENSG_P2019.txt',header = T,sep = ';')
 target_GO = c("GO:0008544","GO:0034599","GO:0030308","GO:0070374","GO:0007517","GO:2001244","GO:0006986","GO:0045454","GO:0009953","GO:0043434","GO:0043536","GO:1902895","GO:0006879","GO:0042472","GO:0048856","GO:0043588","GO:0070498")
 target_GO = target_GO[order(target_GO)]
 for (ii in target_GO) {
@@ -229,7 +229,7 @@ for (ii in target_GO) {
   tmp = tmp[order(tmp$GeneName),]
   nm =   strsplit(ii,split = ":")[[1]]
   nm = paste(nm,collapse='')
-  write.xlsx(tmp, "/Volumes/InMoLab/TCGA\ data/Human_ClustGO/GOpairGroups/Prostate.xlsx", sheetName = nm, col.names = TRUE, row.names = F, append = TRUE)
+  write.xlsx(tmp, "Human_ClustGO/GOpairGroups/Prostate.xlsx", sheetName = nm, col.names = TRUE, row.names = F, append = TRUE)
 }
 
 target = c("miR199b","miR30a","miR126","miR1906","miR29a","miR130a","miRlet7b","miR21","miR199a","miRlet7g","miR378a","miR181b","miR31","miR210","miR199a","miR20a","miR27b","miR143","miR132","miR99b")
@@ -239,9 +239,9 @@ for (ii in target) {
 }
 
 ##### Generate clustered TF list #####
-Gene_info = read.csv('/Volumes/InMoLab/TCGA\ data/Analysis/Gene_info.csv')
-Gene_coord= read.csv('/Volumes/InMoLab/TCGA\ data/Original\ Data/GO_annotation/Gene_coord.csv')
-TF_info = read.csv('/Volumes/InMoLab/TCGA\ data/Original\ Data/GO_annotation/TFs.txt',sep = '\t')
+Gene_info = read.csv('gene_info.csv')
+Gene_coord= read.csv('Gene_coord.csv')
+TF_info = read.csv('TFs.txt',sep = '\t')
 rmv = which(TF_info$DbTF=='yes')
 TF_info = TF_info[rmv,]
 tmp1 = which(TF_info$gene_symbol%in%Gene_info$external_gene_name)
@@ -278,7 +278,7 @@ colnames(TF_clust) = c("uniprot_gn_symbol_A", "chromosome_name_A", "start_positi
 write.csv(TF_clust, 'Clustered_TF.csv', quote = F, col.names = T, row.names = F)
 
 # TF clustered regions
-TF_clust=read.csv('/Volumes/InMoLab/TCGA\ data/Original\ Data/GO_annotation/Clustered_TF.csv')
+TF_clust=read.csv('Clustered_TF.csv')
 TFs = unique(c(TF_clust$uniprot_gn_symbol_A, TF_clust$uniprot_gn_symbo_B))
 
 TF_clust_single = c('symbol','chr','Start','End','Mid')
@@ -324,16 +324,16 @@ for (ii in 1:dim(TF_region)[1]) {
   }
   else {
     TF_tmp = TF_tmp[-1,]
-    # write.xlsx(TF_tmp, "/Volumes/InMoLab/TCGA\ data/TF_clusts.xlsx", sheetName = paste0('TFcl_',c), col.names = TRUE, row.names = F, append = TRUE)
+    # write.xlsx(TF_tmp, "TF_clusts.xlsx", sheetName = paste0('TFcl_',c), col.names = TRUE, row.names = F, append = TRUE)
     c = c+1
   }
 }
 # TF_clust_single = TF_clust_single[-1,]
-# write.xlsx(TF_clust_single, "/Volumes/InMoLab/TCGA\ data/TF_clusts.xlsx", sheetName = 'single', col.names = TRUE, row.names = F, append = TRUE)
+# write.xlsx(TF_clust_single, "TF_clusts.xlsx", sheetName = 'single', col.names = TRUE, row.names = F, append = TRUE)
 TF_clust_double = TF_clust_double[-1,]
-write.xlsx(TF_clust_double, "/Volumes/InMoLab/TCGA\ data/TF_clusts.xlsx", sheetName = 'double', col.names = TRUE, row.names = F, append = TRUE)
+write.xlsx(TF_clust_double, "TF_clusts.xlsx", sheetName = 'double', col.names = TRUE, row.names = F, append = TRUE)
 TF_clust_triple = TF_clust_triple[-1,]
-write.xlsx(TF_clust_triple, "/Volumes/InMoLab/TCGA\ data/TF_clusts.xlsx", sheetName = 'triple', col.names = TRUE, row.names = F, append = TRUE)
+write.xlsx(TF_clust_triple, "TF_clusts.xlsx", sheetName = 'triple', col.names = TRUE, row.names = F, append = TRUE)
 
 
 # Convert hg19 to hg38 ####
