@@ -12,7 +12,7 @@ public data (RNA-seq from TCGA / clinical information from TCGA / RNA-seq from G
  [1] expression pre-processing  (data prepare/Data_pre2.R, data_prep.R)
         │   TPM matrices, per-tissue normalized matrices, sample labels
         ▼
- [2] genomic clustering of BP pairs   (data prepare/Clustered_GO.py)
+ [2] genomic clustering of BP pairs   (data prepare/cluster_BP_pairs.py)
         │   Human_ClustAll_mir.csv, Human_Clust_mir.json
         ▼
  [3] expression correlation of each BP pair   (prediction/CorCoef.py, CorCoef_all.py)
