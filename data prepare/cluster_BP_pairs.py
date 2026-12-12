@@ -3,11 +3,6 @@
 """
 cluster_BP_pairs.py
 ===================
-Optimized, restartable version of the "clustered biological-process (BP) pairs" calculation
-(Clustered_GO.py / the 'submitted to cluster' cell of Clustered_GO.ipynb) AND of the combining steps
-(p-values, Human_ClustAll_mir.csv, Human_Clust_mir.json).
-
-WHAT IT COMPUTES (unchanged from the original code)
 ---------------------------------------------------
 For every pair of selected GO biological processes (A, B), A before B in the list of selected BPs:
   * pairs that share more than 1/3 of the genes of A or of B are skipped;
@@ -21,33 +16,12 @@ For every pair of selected GO biological processes (A, B), A before B in the lis
     Pair/Area (columns ...R).
   * p-values:  p = 1 - Poisson.cdf(observed, random mean); for the two Clust columns the smaller p is kept.
 
-WHAT IS FASTER
---------------
-  * the 'close gene' test uses vectorised numpy instead of Python loops;
-  * the random control is computed ONCE per (BP, set size) for all sizes at the same time (a random draw of
-    m genes is the first m genes of a random ordering; the statistics for every m are then obtained from the
-    positions of the few genes that lie near the BP). The original recomputed it for every pair and looked up
-    every random gene with list.index() in a 40,000-element list;
-  * work is spread over several processes, every BP is written to its own file, an interrupted run resumes.
-
-STEPS  (--steps nulls,pairs,combine ; default: all)
------
-  nulls   -> <out>/null_tables.npz        random-control means for every BP and every set size
-  pairs   -> <out>/Raw_data_miRNA/Human_Clust<N>_mir.csv and .json    (N = index of BP A in the selected list)
-  combine -> <out>/Human_ClustAll_mir.csv , <out>/Human_pVal_mir.csv , <out>/Human_Clust_mir.json
-
 REQUIRED INPUT FILES
 --------------------
   BPtoGene2.json      genes of every GO BP with coordinates           (datasets/)
   BPtoTF2.json        TFs / miRNAs of every GO BP with coordinates    (datasets/)
   Gene_coord.csv      gene coordinates (ensembl id, start, end, mid)  (datasets/)
-  GO_human_ENSG_P.txt OPTIONAL. Defines the gene pool of the random control exactly as the original
-                      (genes that have coordinates AND a GO annotation). Without it the pool is the set of
-                      genes found in BPtoGene2.json that have coordinates (18,496 genes with the repository files).
-
-Example:
-  python cluster_BP_pairs.py --data-dir datasets --out-dir Human_ClustGO --workers 8
-  python cluster_BP_pairs.py --data-dir datasets --out-dir Human_ClustGO --go-annot GO_annotation/GO_human_ENSG_P.txt
+  GO_human_ENSG_P.txt downloaded from the Gene Ontology website.
 """
 import argparse
 import json
