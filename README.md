@@ -1,5 +1,5 @@
 ---
-cfd-BP in Oncologenesis -genomic **c**lustered but **f**unctionally **d**istinct **B**iological **P**athways in oncogenesis and cancer staging
+cfd-BP in Oncologenesis -genomic ***c***lustered but ***f***unctionally ***d***istinct ***B***iological ***P***athways in oncogenesis and cancer staging
 ---
 Code and data are used to generate algorithms and figures in paper: **Gene regulatory networks defined by genome clustering enable cancer identification and tumor grade prediction** 
 
