@@ -18,10 +18,10 @@ For every pair of selected GO biological processes (A, B), A before B in the lis
 
 REQUIRED INPUT FILES
 --------------------
-  BPtoGene2.json      genes of every GO BP with coordinates           (datasets/)
-  BPtoTF2.json        TFs / miRNAs of every GO BP with coordinates    (datasets/)
-  Gene_coord.csv      gene coordinates (ensembl id, start, end, mid)  (datasets/)
-  GO_human_ENSG_P.txt downloaded from the Gene Ontology website.
+  BPtoGene2.json      genes of every GO BP with coordinates           (created by data prepare/make_BP_json.py, can also be found in datasets/)
+  BPtoTF2.json        TFs / miRNAs of every GO BP with coordinates    (created by data prepare/make_BP_json.py, can also be found in datasets/)
+  Gene_coord.csv      gene coordinates (ensembl id, start, end, mid)  (created bydata prepare/Data_pre2.R, can also be found in datasets/)
+  GO_human_ENSG_P.txt gene information in GO-BP                       (created bydata prepare/Data_pre2.R)
 """
 import argparse
 import json
