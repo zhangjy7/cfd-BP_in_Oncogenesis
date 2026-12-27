@@ -1,0 +1,35 @@
+Project	Disease Type	Primary Site	Program	Cases	Seq	Exp	SNV	CNV	Meth	Clinical	Clinical Supplement	Bio	Bio Supplement	Files
+TCGA-BRCA	Adenomas and Adenocarcinomas,Adnexal and Skin Appendage Neoplasms,Basal Cell Neoplasms,Complex Epithelial Neoplasms,Cystic, Mucinous and Serous Neoplasms,Ductal and Lobular Neoplasms,Epithelial Neoplasms, NOS,Fibroepithelial Neoplasms,Squamous Cell Neoplasms	Breast	TCGA	1,098	1,098	1,097	1,044	1,098	1,095	1,098	1,098	1,098	1,098	31,598
+TCGA-GBM	Gliomas,Not Reported	Brain	TCGA	617	406	166	396	599	423	617	617	617	617	12,005
+TCGA-OV	Cystic, Mucinous and Serous Neoplasms,Not Reported	Ovary	TCGA	608	575	492	443	597	602	608	608	608	608	15,166
+TCGA-LUAD	Acinar Cell Neoplasms,Adenomas and Adenocarcinomas,Cystic, Mucinous and Serous Neoplasms	Bronchus and lung	TCGA	585	582	519	569	518	579	585	585	585	585	17,074
+TCGA-UCEC	Adenomas and Adenocarcinomas,Cystic, Mucinous and Serous Neoplasms,Epithelial Neoplasms, NOS,Not Reported	Corpus uteri,Uterus, NOS	TCGA	560	559	559	542	558	559	560	560	560	560	16,187
+TCGA-KIRC	Adenomas and Adenocarcinomas	Kidney	TCGA	537	535	534	339	534	533	537	537	537	537	15,107
+TCGA-HNSC	Squamous Cell Neoplasms	Base of tongue,Bones, joints and articular cartilage of other and unspecified sites,Floor of mouth,Gum,Hypopharynx,Larynx,Lip,Oropharynx,Other and ill-defined sites in lip, oral cavity and pharynx,Other and unspecified parts of mouth,Other and unspecified parts of tongue,Palate,Tonsil	TCGA	528	528	528	510	526	528	528	528	528	528	15,298
+TCGA-LGG	Gliomas	Brain	TCGA	516	516	516	513	515	516	516	516	516	516	14,741
+TCGA-THCA	Adenomas and Adenocarcinomas,Epithelial Neoplasms, NOS	Thyroid gland	TCGA	507	507	507	496	505	507	507	507	507	507	14,435
+TCGA-LUSC	Squamous Cell Neoplasms	Bronchus and lung	TCGA	504	504	504	497	504	503	504	504	504	504	15,340
+TCGA-PRAD	Adenomas and Adenocarcinomas,Cystic, Mucinous and Serous Neoplasms,Ductal and Lobular Neoplasms	Prostate gland	TCGA	500	498	498	498	498	498	500	500	500	500	14,314
+TCGA-SKCM	Nevi and Melanomas	Skin	TCGA	470	470	469	470	470	470	470	470	470	470	12,738
+TCGA-COAD	Adenomas and Adenocarcinomas,Complex Epithelial Neoplasms,Cystic, Mucinous and Serous Neoplasms,Epithelial Neoplasms, NOS	Colon,Rectosigmoid junction	TCGA	461	460	459	433	460	458	461	461	461	461	14,320
+TCGA-STAD	Adenomas and Adenocarcinomas,Cystic, Mucinous and Serous Neoplasms	Stomach	TCGA	443	443	439	441	443	443	443	443	443	443	12,867
+TCGA-BLCA	Adenomas and Adenocarcinomas,Epithelial Neoplasms, NOS,Squamous Cell Neoplasms,Transitional Cell Papillomas and Carcinomas	Bladder	TCGA	412	412	412	412	412	412	412	412	412	412	11,721
+TCGA-LIHC	Adenomas and Adenocarcinomas	Liver and intrahepatic bile ducts	TCGA	377	377	376	375	376	377	377	377	377	377	10,832
+TCGA-CESC	Adenomas and Adenocarcinomas,Complex Epithelial Neoplasms,Cystic, Mucinous and Serous Neoplasms,Squamous Cell Neoplasms	Cervix uteri	TCGA	307	307	307	305	302	307	307	307	307	307	8,599
+TCGA-KIRP	Adenomas and Adenocarcinomas	Kidney	TCGA	291	291	291	288	290	291	291	291	291	291	8,541
+TCGA-SARC	Fibromatous Neoplasms,Lipomatous Neoplasms,Myomatous Neoplasms,Nerve Sheath Tumors,Soft Tissue Tumors and Sarcomas, NOS,Synovial-like Neoplasms	Bones, joints and articular cartilage of limbs,Colon,Connective, subcutaneous and other soft tissues,Corpus uteri,Kidney,Meninges,Other and unspecified male genital organs,Other and unspecified parts of tongue,Ovary,Peripheral nerves and autonomic nervous system,Retroperitoneum and peritoneum,Stomach,Uterus, NOS	TCGA	261	261	261	255	261	261	261	261	261	261	7,494
+TCGA-LAML	Myeloid Leukemias	Hematopoietic and reticuloendothelial systems	TCGA	200	195	188	149	200	140	200	200	200	200	4,434
+TCGA-ESCA	Adenomas and Adenocarcinomas,Cystic, Mucinous and Serous Neoplasms,Squamous Cell Neoplasms	Esophagus,Stomach	TCGA	185	185	184	184	185	185	185	185	185	185	5,289
+TCGA-PAAD	Adenomas and Adenocarcinomas,Cystic, Mucinous and Serous Neoplasms,Ductal and Lobular Neoplasms,Epithelial Neoplasms, NOS	Pancreas	TCGA	185	185	178	183	185	184	185	185	185	185	5,307
+TCGA-PCPG	Paragangliomas and Glomus Tumors	Adrenal gland,Connective, subcutaneous and other soft tissues,Heart, mediastinum, and pleura,Other and ill-defined sites,Other endocrine glands and related structures,Retroperitoneum and peritoneum,Spinal cord, cranial nerves, and other parts of central nervous system	TCGA	179	179	179	179	179	179	179	179	179	179	5,044
+TCGA-READ	Adenomas and Adenocarcinomas,Cystic, Mucinous and Serous Neoplasms	Colon,Connective, subcutaneous and other soft tissues,Rectosigmoid junction,Rectum,Unknown	TCGA	172	171	167	158	167	165	172	172	172	172	4,925
+TCGA-TGCT	Germ Cell Neoplasms	Testis	TCGA	150	150	150	150	150	150	150	150	150	150	4,293
+TCGA-THYM	Thymic Epithelial Neoplasms	Heart, mediastinum, and pleura,Thymus	TCGA	124	124	124	123	124	124	124	124	124	124	3,445
+TCGA-KICH	Adenomas and Adenocarcinomas	Kidney	TCGA	113	66	66	66	66	66	113	113	113	113	2,325
+TCGA-ACC	Adenomas and Adenocarcinomas	Adrenal gland	TCGA	92	92	80	92	92	80	92	92	92	92	2,556
+TCGA-MESO	Mesothelial Neoplasms	Bronchus and lung,Heart, mediastinum, and pleura	TCGA	87	87	87	83	87	87	87	87	87	87	2,346
+TCGA-UVM	Nevi and Melanomas	Eye and adnexa	TCGA	80	80	80	80	80	80	80	80	80	80	2,180
+TCGA-DLBC	Mature B-Cell Lymphomas,Not Reported	Bones, joints and articular cartilage of other and unspecified sites,Brain,Breast,Colon,Connective, subcutaneous and other soft tissues,Heart, mediastinum, and pleura,Hematopoietic and reticuloendothelial systems,Lymph nodes,Other and unspecified major salivary glands,Retroperitoneum and peritoneum,Small intestine,Stomach,Testis,Thyroid gland	TCGA	58	48	48	37	50	48	58	58	58	58	1,229
+TCGA-UCS	Complex Mixed and Stromal Neoplasms	Uterus, NOS	TCGA	57	57	57	57	57	57	57	57	57	57	1,659
+TCGA-CHOL	Adenomas and Adenocarcinomas	Gallbladder,Liver and intrahepatic bile ducts,Other and unspecified parts of biliary tract	TCGA	51	51	36	51	36	36	51	51	51	51	1,354
+				11,315	10,999	10,558	10,418	11,124	10,943	11,315	11,315	11,315	11,315	314,763
