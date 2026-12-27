@@ -16,10 +16,6 @@ import matplotlib.transforms as transforms
 from sklearn import preprocessing
 
 print('starting')
-ii = sys.argv[1]
-ii = int(ii)-1
-print(ii)
-
 
 Human_Clust_path = 'Human_ClustGO/'
 GO_path = 'GO_annotation/'
@@ -41,7 +37,7 @@ name_idx_GTEx = np.loadtxt('name_idx_GTEx.txt', delimiter='\t')
 name_idx_GTEx = [int(x) for x in name_idx_GTEx]
 gName = np.genfromtxt('gName_TGinsect.txt', dtype='str')  
 
-Human_Clust = pd.read_csv(Human_Clust_path + 'HC_All_mir3.csv', skiprows = None, sep = ',', header = 0) # (395668, 34)
+Human_Clust = pd.read_csv(Human_Clust_path + 'HC_All_mir.csv', skiprows = None, sep = ',', header = 0) # (395668, 34)
 print(Human_Clust.shape)
 print(Human_Clust.columns)
 
@@ -106,12 +102,12 @@ def confidence_ellipse(x, y, n_std=2.0):
     if theta < (0):
         theta = (theta + 180)
 
-    # Calculating the stdandard deviation of x from
-    # the squareroot of the variance and multiplying
+    # Calculating the standard deviation of x from
+    # the square root of the variance and multiplying
     # with the given number of standard deviations.
     scale_x = np.sqrt(cov[0, 0]) * n_std
     mean_x = np.mean(x) 
-    # calculating the stdandard deviation of y ...
+    # calculating the standard deviation of y ...
     scale_y = np.sqrt(cov[1, 1]) * n_std
     mean_y = np.mean(y)
     
