@@ -1,11 +1,11 @@
-library(TCGAbiolinks) ##https://www.bioconductor.org/packages/devel/bioc/vignettes/TCGAbiolinks/inst/doc/index.html
+# This script is used for collecting gene information.
 library(dplyr)
 library(DT)
 library(SummarizedExperiment)
 library(mgsa)
+library(biomaRt)
 
 ##### Parse gene coordination #####
-library(biomaRt)
 ensembl = useEnsembl(biomart="ensembl", dataset="hsapiens_gene_ensembl")
 View(listAttributes(ensembl))
 View(listFilters(ensembl))
@@ -109,7 +109,6 @@ chrN_genes <- getBM(attributes=c( 'chromosome_name','ensembl_gene_id', 'uniprot_
 colnames(chrN_genes)=c('chromosome_name','ensembl_gene_id', 'uniprot_gn_symbol','entrezgene_id','external_gene_name','rnacentral')
 write.csv(chrN_genes, 'Gene_info.csv', quote = F, col.names = F, row.names = F)
 
-
 Gene_info = read.csv('Gene_info.csv')
 Gene_coord1= read.csv('Gene_coord.csv')
 external_gene_name = Gene_coord$ensembl_gene_id
@@ -141,11 +140,6 @@ GO_protein = read.csv('goa_human.gaf',sep = '\t',header = T,skip = 13)
 GO_protein_BP = GO_protein[which(GO_protein$Qualifier=='involved_in'),]
 GO_rna = read.csv('goa_human_rna.gaf',sep = '\t',header = T,skip = 9)
 GO_rna_BP = GO_rna[which(GO_rna$Qualifier=='involved_in'),]
-
-# GO_protein = read.csv('goa_human2019.gaf',sep = '\t',header = T,skip = 31)
-# GO_protein_BP = GO_protein[which((GO_protein$Aspect=='P')&(GO_protein$Qualifier=='')),]
-# GO_rna = read.csv('goa_human_rna2019.gaf',sep = '\t',header = T,skip = 15)
-# GO_rna_BP = GO_rna[which((GO_rna$Aspect=='P')&(GO_rna$Qualifier=='')),]
 
 DB_Object_ID = rep('na',nrow(GO_rna_BP))
 for (ii in 1:nrow(GO_rna_BP)) {
@@ -193,50 +187,6 @@ for (ii in 2:length(rna_mir)) {
 GO_human_ENSG_P[(nrow(GO_protein_BP)+1):(nrow(GO_protein_BP)+nrow(GO_rna_BP)),] = as.matrix(rna_tmp)
 
 write.table(GO_human_ENSG_P, 'GO_human_ENSG_P.txt', quote = F, col.names = T, row.names = F,sep = ';')
-
-GO_human_ENSG_P = read.csv('GO_human_ENSG_P2019.txt',header = T,sep = ';')
-GO_human_ENSG_P2 = read.csv('GO_human_UPort_ENSG_P2019.txt',header = F,sep = ';')
-
-GO_all = unique(GO_human_ENSG_P$GO)
-a = 0
-for (GO in GO_all) {
-  tmp1 = GO_protein_BP[which(GO_protein_BP$GO_ID==GO),]
-  tmp2 = GO_rna_BP[which(GO_rna_BP$GO_ID==GO),]
-  tmp3 = GO_human_ENSG_P2[which(GO_human_ENSG_P2$V3==GO),]
-  if (abs(length(unique(tmp1$DB_Object_Symbol))-length(unique(tmp3$V2)))>10) {
-    a = a+1
-    # print(GO)
-    # print(paste('pr:',length(unique(tmp1$DB_Object_Symbol))))
-    # print(paste('rna:',length(unique(tmp2$DB_Object_Symbol))))
-    # print(paste('old:',length(unique(tmp3$V2))))
-  }
-}
-
-GO_def = read.csv('GO_Def.txt',header = T,sep = '\t')
-GO_name = rep('na',nrow(GO_human_ENSG_P))
-for (ii in 1:nrow(GO_human_ENSG_P)) {
-  tmp = which(GO_def$GO_ID==GO_human_ENSG_P$GO)
-  GO_name = GO_def$GO_Name
-}
-GO_human_ENSG_P = cbind(GO_name, GO_human_ENSG_P)
-
-## for obtain genes in specific GO #####
-GO_human_ENSG_P = read.csv('GO_human_ENSG_P2019.txt',header = T,sep = ';')
-target_GO = c("GO:0008544","GO:0034599","GO:0030308","GO:0070374","GO:0007517","GO:2001244","GO:0006986","GO:0045454","GO:0009953","GO:0043434","GO:0043536","GO:1902895","GO:0006879","GO:0042472","GO:0048856","GO:0043588","GO:0070498")
-target_GO = target_GO[order(target_GO)]
-for (ii in target_GO) {
-  tmp = GO_human_ENSG_P[which(GO_human_ENSG_P$GO==ii),]
-  tmp = tmp[order(tmp$GeneName),]
-  nm =   strsplit(ii,split = ":")[[1]]
-  nm = paste(nm,collapse='')
-  write.xlsx(tmp, "Human_ClustGO/GOpairGroups/Prostate.xlsx", sheetName = nm, col.names = TRUE, row.names = F, append = TRUE)
-}
-
-target = c("miR199b","miR30a","miR126","miR1906","miR29a","miR130a","miRlet7b","miR21","miR199a","miRlet7g","miR378a","miR181b","miR31","miR210","miR199a","miR20a","miR27b","miR143","miR132","miR99b")
-for (ii in target) {
-  tmp = which(tolower(GO_human_ENSG_P$GeneName)==tolower(ii))[1]
-  print(GO_human_ENSG_P$ensmbl[tmp])
-}
 
 ##### Generate clustered TF list #####
 Gene_info = read.csv('gene_info.csv')
@@ -328,22 +278,9 @@ for (ii in 1:dim(TF_region)[1]) {
     c = c+1
   }
 }
-# TF_clust_single = TF_clust_single[-1,]
-# write.xlsx(TF_clust_single, "TF_clusts.xlsx", sheetName = 'single', col.names = TRUE, row.names = F, append = TRUE)
+TF_clust_single = TF_clust_single[-1,]
+write.xlsx(TF_clust_single, "TF_clusts.xlsx", sheetName = 'single', col.names = TRUE, row.names = F, append = TRUE)
 TF_clust_double = TF_clust_double[-1,]
 write.xlsx(TF_clust_double, "TF_clusts.xlsx", sheetName = 'double', col.names = TRUE, row.names = F, append = TRUE)
 TF_clust_triple = TF_clust_triple[-1,]
 write.xlsx(TF_clust_triple, "TF_clusts.xlsx", sheetName = 'triple', col.names = TRUE, row.names = F, append = TRUE)
-
-
-# Convert hg19 to hg38 ####
-ensembl <- useMart("ENSEMBL_MART_ENSEMBL", dataset = "hsapiens_gene_ensembl")
-
-# Define your input coordinates in hg19
-input_coordinates <- data.frame(chr = c("chr1", "chr2"), start = c(1000, 2000), end = c(1500, 2500))
-
-# Convert coordinates to hg38
-converted_coordinates <- getLiftOver(ensembl, filters = "chromosome_name", values = input_coordinates$chr,start = input_coordinates$start, end = input_coordinates$end,
-                                     to = "GRCh38")
-
-print(converted_coordinates)
