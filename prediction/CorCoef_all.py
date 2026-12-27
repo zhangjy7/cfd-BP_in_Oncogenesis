@@ -1,3 +1,5 @@
+# This script is used to calculate the correlation coefficient that was used in Fig1 and Fig2 of the paper. 
+
 import pandas as pd
 import numpy as np
 import sys
@@ -16,18 +18,14 @@ import time
 # from sklearn import preprocessing
 
 print('starting')
-ii = sys.argv[1]
-ii = int(ii)-1
-print(ii)
-
 
 Human_Clust_path = 'Human_ClustGO/'
 GO_path = 'GO_annotation/'
 path_TPM = 'TPM/'
 T_path = 'TPM/TCGA_TPM2/'
-path_norm = 'Normalized_data/Norm_sepTiss2/Norm_mean_All/'
+path_norm = 'Norm_mean_All/'
 
-Human_Clust = pd.read_csv(Human_Clust_path + 'HC_All_mir3.csv', skiprows = None, sep = ',', header = 0) # (395668, 34)
+Human_Clust = pd.read_csv(Human_Clust_path + 'HC_All_mir.csv', skiprows = None, sep = ',', header = 0) # (395668, 34)
 print(Human_Clust.shape)
 print(Human_Clust.columns)
 
@@ -58,21 +56,17 @@ def GO_to_gene(BP, data_set, output_type, Gene_Norm): # Pick genes in targeted G
     GO_Gene_idx = [i for i, item in enumerate(Gene_Norm) if item in set(Gene_set)]
     return(GO_Gene_idx)
 
-caca = range(54)
-hyhy = range(54,87)
+hyhy = range(54)
+caca = range(54,87)
 '''
-Calculate mean of all samples in one tissue
+Calculate the mean of all samples in one tissue
 '''
-Norm = pd.read_csv(path_norm + 'Norm_Bladder.txt',sep = '\t',index_col = [0],header=None)
-Gene_Norm = list(Norm.index)
-print(Norm.shape)
 Norm = pd.read_csv(path_norm + 'GeneMean.csv', skiprows = None, sep = '\t', header = None)
 xx =['BP1'] + ['BP2'] + ['BP_name1'] + ['BP_name2'] + ['Coef.healthy'] + ['Coef.cancer']
 print(xx)
 CorCoef = pd.DataFrame(columns=xx) # Creat file
 
 for Pair in range(Human_Clust.shape[0]):
-#for Pair in range(ii*10000,(ii+1)*10000):
     if Pair % 1000 == 0:
         print(Pair)
     tmp = Human_Clust.iloc[Pair]
@@ -118,14 +112,14 @@ for Pair in range(Human_Clust.shape[0]):
     GeneSet22= list(set(range(len(GeneSet2))) - set(rmvB))
     GeneSet22 = list(np.array(GeneSet2)[GeneSet22])
     
-    meanGO1 = np.mean(Norm.iloc[GeneSet11,caca], axis = 0)
-    meanGO2 = np.mean(Norm.iloc[GeneSet22,caca], axis = 0)
+    meanGO1 = np.mean(Norm.iloc[GeneSet11,hyhy], axis = 0)
+    meanGO2 = np.mean(Norm.iloc[GeneSet22,hyhy], axis = 0)
     cov = np.cov(meanGO1, meanGO2) # covariance of x and y 
     pearson = cov[0, 1]/np.sqrt(cov[0, 0] * cov[1, 1])
     tmp_cc = tmp_cc + [pearson]
 
-    meanGO1 = np.mean(Norm.iloc[GeneSet11,hyhy], axis = 0)
-    meanGO2 = np.mean(Norm.iloc[GeneSet22,hyhy], axis = 0)
+    meanGO1 = np.mean(Norm.iloc[GeneSet11,caca], axis = 0)
+    meanGO2 = np.mean(Norm.iloc[GeneSet22,caca], axis = 0)
     cov = np.cov(meanGO1, meanGO2) # covariance of x and y 
     pearson = cov[0, 1]/np.sqrt(cov[0, 0] * cov[1, 1])
     tmp_cc = tmp_cc + [pearson]
@@ -134,5 +128,5 @@ for Pair in range(Human_Clust.shape[0]):
 
 
 print('Saving')
-CorCoef.to_csv(Human_Clust_path + 'CorCoef/CorCoef_cbBP_mir_All2_'+str(ii)+'.csv', index=False)
-print('Saved'+Human_Clust_path + 'CorCoef/CorCoef_cbBP_mir_All2_'+str(ii)+'.csv')
+CorCoef.to_csv(Human_Clust_path + 'CorCoef/CorCoef_cbBP_mir_All.csv', index=False)
+print('Saved'+Human_Clust_path + 'CorCoef/CorCoef_cbBP_mir_All.csv')
