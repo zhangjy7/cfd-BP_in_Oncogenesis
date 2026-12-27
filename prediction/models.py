@@ -13,14 +13,12 @@ from sklearn import preprocessing, decomposition
 from sklearn.svm import SVC
 from sklearn.metrics import ConfusionMatrixDisplay
 
-# ---- reference tables (notebook cell 0) ----
 TCGA_project = ['TCGA-ACC', 'TCGA-BLCA', 'TCGA-BRCA', 'TCGA-CESC', 'TCGA-CHOL', 'TCGA-COAD', 'TCGA-DLBC', 'TCGA-ESCA', 'TCGA-GBM', 'TCGA-HNSC', 'TCGA-KICH', 'TCGA-KIRC', 'TCGA-KIRP', 'TCGA-LAML', 'TCGA-LGG', 'TCGA-LIHC', 'TCGA-LUAD', 'TCGA-LUSC', 'TCGA-MESO', 'TCGA-OV', 'TCGA-PAAD', 'TCGA-PCPG', 'TCGA-PRAD', 'TCGA-READ', 'TCGA-SARC', 'TCGA-SKCM', 'TCGA-STAD', 'TCGA-TGCT', 'TCGA-THCA', 'TCGA-THYM', 'TCGA-UCEC', 'TCGA-UCS', 'TCGA-UVM']
 GTEx_tissues = ['Adipose-Subcutaneous', 'Adipose-Visceral', 'Adrenal_Gland', 'Artery-Aorta','Artery-Coronary', 'Artery-Tibial', 'Bladder', 'Brain-Amygdala','Brain-Anterior_cingulate_cortex', 'Brain-Caudate', 'Brain-Cerebellar_Hemisphere', 'Brain-Cerebellum','Brain-Cortex','Brain-Frontal_Cortex', 'Brain-Hippocampus', 'Brain-Hypothalamus', 'Brain-Nucleus_accumbens', 'Brain-Putamen','Brain-Spinal_cord', 'Brain-Substantia_nigra', 'Breast-Mammary_Tissue', 'Cells-Cultured_fibroblasts', 'Cells-EBV-transformed_lymphocytes', 'Cervix-Ectocervix', 'Cervix-Endocervix', 'Colon-Sigmoid', 'Colon-Transverse','Esophagus-Gastroesophageal_Junction', 'Esophagus-Mucosa','Esophagus-Muscularis', 'Fallopian Tube', 'Heart-Atrial_Appendage', 'Heart-Left_Ventricle', 'Kidney-Cortex', 'Kidney-Medulla', 'Liver', 'Lung', 'Minor Salivary Gland', 'Muscle-Skeletal', 'Nerve-Tibial', 'Ovary', 'Pancreas', 'Pituitary', 'Prostate', 'Skin-Not_Sun_Exposed_Suprapubic', 'Skin-Sun_Exposed_Lower_leg','Small_Intestine-Terminal_Ileum', 'Spleen', 'Stomach', 'Testis', 'Thyroid', 'Uterus', 'Vagina', 'Whole Blood']
 Tissues = ['Adipose', 'Adrenal_Gland', 'Bladder', 'Blood_Vessel', 'Blood', 'Brain', 'Breast', 'Cervix_Uteri', 'Colon', 'Esophagus', 'Fallopian_Tube', 'Heart', 'Kidney', 'Liver', 'Lung', 'Muscle', 'Nerve', 'Ovary', 'Pacreas', 'Pituitary', 'Prostate', 'Salivary_Gland', 'Skin', 'Small_Intestine', 'Spleen', 'Stomach', 'Testis', 'Thyroid', 'Uterus', 'Vagina']
 GTEx_idx = [[1, 2], [3], [7], [4, 5, 6], [23, 54], [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], [21], [24, 25], [26, 27], [28, 29, 30], [31], [32, 33], [34, 35], [36], [37], [39], [40], [41], [42], [43], [44], [38], [22, 45, 46], [47], [48], [49], [50], [51], [52], [53]]
 TCGA_idx = [[0], [1], [2], [0], [7], [9, 15], [3], [4], [6, 24], [8], [0], [0], [11, 12, 13], [5, 16], [17, 18], [0], [0], [20], [21], [0], [23], [10], [26], [0], [0], [27], [28], [29], [31, 32], [0]]
 
-# ---- paths (notebook cell 0) ----
 Human_Clust_path = 'Human_ClustGO/'
 GO_path = 'GO_annotation/'
 path_norm = 'Norm_mean_All/'
@@ -54,13 +52,10 @@ def GO_to_gene(BP, data_set, output_type, Gene_Norm): # Pick genes in targeted G
 # ====================================================================================================
 # BLOCK 1 - Cancer identification: PCA -> SVM, confusion matrices
 # Fig 4, Fig S5 (scatter rows: train / test / validation / validation + grey biopsy-normal), Fig S6 (confusion
-# matrices), Fig 5A (Prostate).  Body = notebook cell 36 (cells 38 and 40 differ only in SVM settings and file names).
+# matrices), Fig 5A (Prostate).
 # ====================================================================================================
 SEED = 16
 
-# (index in Tissues, file-name stem, index in TCGA_idx[Tiss], title, SVM kernel, SVM C)
-# SVM kernel / C per cancer are the values recorded in the notebook comments (cells 36, 38, 40).
-# Testis has no recorded setting; the notebook default (linear, C = 1) is used.
 RUNS = [
     ( 1, 'Adrenal_Gland', 0, 'Adrenal_Gland', 'poly',   1),
     ( 2, 'Bladder',       0, 'Bladder',       'poly',   1),
@@ -73,7 +68,7 @@ RUNS = [
     (14, 'Lung-LUSC',     1, 'Lung-LUSC',     'poly',  10),
     (17, 'Ovary',         0, 'Ovary',         'poly',   1),
     (18, 'Pacreas',       0, 'Pancreas',      'poly', 100),   # 'Pacreas' is the spelling used in the file names
-    (20, 'Prostate',      0, 'Prostate',      'linear', 1),   # -> Figure 5A
+    (20, 'Prostate',      0, 'Prostate',      'linear', 1),   
     (25, 'Stomach',       0, 'Stomach',       'linear', 1),
     (26, 'Testis',        0, 'Testis',        'linear', 1),
     (27, 'Thyroid',       0, 'Thyroid',       'linear', 1),
@@ -81,7 +76,6 @@ RUNS = [
 ONLY = None      # e.g. ['Pancreas', 'Prostate'] to run a subset
 
 def cancer_identification(Tiss, nms, ii, label, kernel, C):
-    random.seed(SEED)   # the notebook split was unseeded; seeding makes the 2:1 train/test split repeatable
     dis_hd_learn = pd.read_csv(Human_Clust_path + 'Distances/dis_hd_mir_'+nms+'_learn.csv', skiprows = None, sep = ',', header = None)
     print(dis_hd_learn.shape)
     dis_hd_veri = pd.read_csv(Human_Clust_path + 'Distances/dis_hd_mir_'+nms+'_veri.csv', skiprows = None, sep = ',', header = None)
@@ -311,119 +305,63 @@ for (Tiss, nms, ii, label, kernel, C) in RUNS:
         cancer_identification(Tiss, nms, ii, label, kernel, C)
 
 
-# Representative tissue: Liver 
-Tiss = 13
-CorCoef = pd.read_csv(Human_Clust_path + 'CorCoef/CorCoef_cbBP_mir_' + Tissues[Tiss] + '_learn.csv', skiprows = None, sep = ',', header = 0)
-Ca_large = np.where(abs(CorCoef['Cancer.Coef.']-CorCoef['Health.Coef.'])>0.5)[0]     # pairs whose R changes by > 0.5
-print(len(Ca_large))
-
-# PCA of the five features of each BP pair
-pca = decomposition.PCA(n_components=5)
-Y = CorCoef.values[:,4:14]
-X = preprocessing.scale(Y,axis=0)
-pca.fit(X)
-PCAX = pca.transform(X)
-plt.figure()
-plt.scatter(PCAX[:,0], PCAX[:,1], c='grey', marker='.',s = 1)
-plt.scatter(PCAX[Ca_large,0], PCAX[Ca_large,1], c='blue', marker='.',s = 1)
-
-# distribution of the change in correlation coefficient
-plt.figure()
-plt.hist(CorCoef['Cancer.Coef.']-CorCoef['Health.Coef.'])
-
-Tiss = 20
+# Figure 5B
+Tiss = 20                                   # Prostate
 print(Tiss, Tissues[Tiss])
-Norm = pd.read_csv(path_norm + 'Norm_' + Tissues[Tiss] + '.txt', skiprows = None, sep = '\t', header = None, index_col = [0])# import normalzied RNA-seq data
+Norm = pd.read_csv(path_norm + 'Norm_' + Tissues[Tiss] + '.txt', sep='\t', header=None, index_col=[0])
 print(Norm.shape)
 Gene_Norm = list(Norm.index)
 T_idx = TCGA_idx[Tiss]
-G_idx = GTEx_idx[Tiss] 
+G_idx = GTEx_idx[Tiss]
 
+# number of TCGA (lgn[0]) and GTEx (lgn[1]) samples; columns of Norm = [TCGA samples | GTEx samples]
 lgn = []
 fn = T_idx[0] - 1
-print(T_path + TCGA_project[fn] +'.txt.TPM')   
-TPM = pd.read_csv(T_path + TCGA_project[fn]+'.txt.TPM', skiprows = None, sep = '\t', header = None)
-Label_tmp = pd.read_csv(path_label+'Labels/Label_TCGA-PRAD2.csv')
+TPM = pd.read_csv(T_path + TCGA_project[fn] + '.txt.TPM', sep='\t', header=None)
 lgn.append(TPM.shape[1])
-Gleason = pd.read_csv(path_label+'TCGA-PRAD/TCGA-PRAD_clinical.csv')
-Gleason_index = []
-for i in Label_tmp['Sample_index']:
-    tmp = np.where(Gleason['submitter_id']==i)[0]
-    Gleason_index.append(int(tmp[0]))   # int(array) breaks on numpy >= 1.25
-Gleason_score1 = [int(Gleason['primary_gleason_grade'][ii].split(" ")[1]) for ii in Gleason_index]
-Gleason_scoret = list(Gleason_score1)
-for ii in range(len(Gleason_scoret)):
-    if Gleason_scoret[ii]<=3:
-        Gleason_scoret[ii] = 3
-    if Gleason_scoret[ii]>4:
-        Gleason_scoret[ii] = 5
-Tumor_sample = np.where(Label_tmp['Sample Type']=='Primary solid Tumor')[0]
-Gleason_score = [Gleason_scoret[i] for i in Tumor_sample]
-# Gleason_score = Gleason['primary_gleason_grade'][Gleason_index]
-
 fn = G_idx[0] - 1
-temp = pd.read_csv(G_path + GTEx_tissues[fn]+'.txt.TPM', skiprows = None, sep = '\t', header = None)
-print(GTEx_tissues[fn], temp.shape)
+temp = pd.read_csv(G_path + GTEx_tissues[fn] + '.txt.TPM', sep='\t', header=None)
 lgn.append(temp.shape[1])
 print(lgn)
 
-Pri3 = np.where(np.array(Gleason_score)==3)[0]
-Pri4 = np.where(np.array(Gleason_score)==4)[0]
-Pri5 = np.where(np.array(Gleason_score)==5)[0]
-caca = [i for i in np.where(Label_tmp['Sample Type']=='Primary solid Tumor')[0]]
-caca = np.array(caca)
-stage001 = [i for i in np.where(Label_tmp['Sample Type']!='Primary solid Tumor')[0]]
-stage001 = np.array(stage001)
-hyhy = [i for i in range(lgn[0],sum(lgn))]
-hyhy = np.array(hyhy)
-data = (Pri3, Pri4, Pri5,hyhy,caca,stage001)
-cols = ['orange','orchid','purple','green','red','grey']
+# primary Gleason grade of every TCGA-PRAD sample: <=3 -> 3, 4 -> 4, >4 -> 5
+Label_tmp = pd.read_csv(path_label + 'Labels/Label_TCGA-PRAD2.csv')
+Gleason = pd.read_csv(path_label + 'TCGA-PRAD/TCGA-PRAD_clinical.csv')
+Gleason_index = [int(np.where(Gleason['submitter_id'] == i)[0][0]) for i in Label_tmp['Sample_index']]
+grade = [int(Gleason['primary_gleason_grade'][ii].split(" ")[1]) for ii in Gleason_index]
+grade = [3 if g <= 3 else (5 if g > 4 else g) for g in grade]
 
-# primary Gleason grade per sample (<=3 -> 3, 4, >4 -> 5), non-primary-tumour samples dropped
-Gleason_score1 = [int(Gleason['primary_gleason_grade'][ii].split(" ")[1]) for ii in Gleason_index]
-Gleason_scoret = list(Gleason_score1)
-for ii in range(len(Gleason_scoret)):
-    if Gleason_scoret[ii]<=3:
-        Gleason_scoret[ii] = 3
-    if Gleason_scoret[ii]>4:
-        Gleason_scoret[ii] = 5
-Gleason_score1 = [i for j, i in enumerate(Gleason_scoret) if j not in stage001]
+# drop the TCGA samples that are not primary tumours; the healthy group is the GTEx columns
+stage001 = np.where(Label_tmp['Sample Type'] != 'Primary solid Tumor')[0]
+grade = [g for j, g in enumerate(grade) if j not in set(stage001)]
+Norm1 = np.delete(Norm.values, stage001, 1)
 
-Norm1 = np.delete(Norm.values, stage001,1)
+hyhy1 = np.arange(lgn[0], sum(lgn)) - len(stage001)
+data = [np.where(np.array(grade) == k)[0] for k in (3, 4, 5)] + [hyhy1]
+cols = ['orange', 'red', 'purple', 'green']
 
-Pri3 = np.where(np.array(Gleason_score1)==3)[0]
-Pri4 = np.where(np.array(Gleason_score1)==4)[0]
-Pri5 = np.where(np.array(Gleason_score1)==5)[0]
-caca1 = np.array(range(len(Gleason_score1)))
-hyhy1 = hyhy-len(stage001)
-cols = ['orange','red','purple','green']
-data = [Pri3, Pri4, Pri5, hyhy1]
-
-# ---- Figure 5B: angiogenesis (GO:0001525, 226 genes) vs regulation of mitotic cell cycle (GO:0007346, 41 genes) ----
-# one scatter per group: primary Gleason grade <=3 (orange), 4 (red), 5 (purple) and healthy (green); title = Pearson R
+# angiogenesis (GO:0001525, 226 genes) vs regulation of mitotic cell cycle (GO:0007346, 41 genes)
 GO1, GO2 = "GO:0001525", "GO:0007346"
-print(GO1, GO2)
-print(FoundInBP(BP_to_Gene, GO1,'GO_Name', search_type = 'GO_index'))
-print(FoundInBP(BP_to_Gene, GO2,'GO_Name', search_type = 'GO_index'))
+print(GO1, FoundInBP(BP_to_Gene, GO1, 'GO_Name'))
+print(GO2, FoundInBP(BP_to_Gene, GO2, 'GO_Name'))
 GeneSet1 = GO_to_gene(GO1, BP_to_Gene, 'Genes', Gene_Norm)
 GeneSet2 = GO_to_gene(GO2, BP_to_Gene, 'Genes', Gene_Norm)
-meanGO1 = np.mean(Norm1[GeneSet1,:], axis = 0)
-meanGO2 = np.mean(Norm1[GeneSet2,:], axis = 0)
-cols = ['orange','red','purple','green']
-fig, axs = plt.subplots(1, 4,figsize=(15,3.5))
-for col, dd, ii in zip(cols, data, range(4)):
-    cc1 = round(np.corrcoef(meanGO1[dd],meanGO2[dd])[1,0],2)
-    axs[ii].scatter(meanGO1[dd],meanGO2[dd],c=col, marker='.',s = 3)
-    axs[ii].set_title(str(cc1))
-    axs[ii].set_xlim([min(meanGO1)-0.2, max(meanGO1)+0.2])
-    axs[ii].set_ylim([min(meanGO2)-0.2, max(meanGO2)+0.2])
-fig.text(0.5, 0.02, GO1+' ('+str(len(GeneSet1))+')', ha='center', va='center')
-fig.text(0.09, 0.5, GO2+' ('+str(len(GeneSet2))+')', ha='center', va='center', rotation='vertical')
+meanGO1 = np.mean(Norm1[GeneSet1, :], axis=0)
+meanGO2 = np.mean(Norm1[GeneSet2, :], axis=0)
+
+fig, axs = plt.subplots(1, 4, figsize=(15, 3.5))
+for ii, (col, dd) in enumerate(zip(cols, data)):
+    r = round(np.corrcoef(meanGO1[dd], meanGO2[dd])[1, 0], 2)
+    axs[ii].scatter(meanGO1[dd], meanGO2[dd], c=col, marker='.', s=3)
+    axs[ii].set_title(str(r))
+    axs[ii].set_xlim([min(meanGO1) - 0.2, max(meanGO1) + 0.2])
+    axs[ii].set_ylim([min(meanGO2) - 0.2, max(meanGO2) + 0.2])no
+fig.text(0.5, 0.02, GO1 + ' (' + str(len(GeneSet1)) + ')', ha='center', va='center')
+fig.text(0.09, 0.5, GO2 + ' (' + str(len(GeneSet2)) + ')', ha='center', va='center', rotation='vertical')
 plt.show()
 
-
 # ====================================================================================================
-# prostate tumour-grade prediction (multi-layer perceptron, regression + threshold)
+# prostate tumor-grade prediction (multi-layer perceptron, regression + threshold)
 # ====================================================================================================
 import tensorflow as tf
 from tensorflow import keras
@@ -431,8 +369,7 @@ from tensorflow.keras import layers
 
 # ---- settings -------------------------------------------------------------------------------------------
 # Paper Methods: 32 cfd-BP pairs (Table S4), Gleason grade (PGG) 4 removed, 60 % train / 40 % test.
-# Values used in the notebook cells 157 / 159 (kept for reference): frac = 0.7 / 0.8, cut-off 0.98 / 0.99, PGG 4 kept.
-PAIR_CUTOFF   = 0.98      # pairs with sc_pri3 > cut-off and sc_pri5 > cut-off  (0.98 gave 32 pairs in cell 146)
+PAIR_CUTOFF   = 0.98 
 TRAIN_FRAC    = 0.6
 EXCLUDE_PGG4  = True
 # ---------------------------------------------------------------------------------------------------------
