@@ -16,10 +16,6 @@ from sklearn.model_selection import train_test_split
 from sklearn.svm import SVC
 
 print('starting')
-ii = sys.argv[1]
-ii = int(ii)-1
-print(ii)
-
 
 TCGA_project = ['TCGA-ACC', 'TCGA-BLCA', 'TCGA-BRCA', 'TCGA-CESC', 'TCGA-CHOL', 'TCGA-COAD', 'TCGA-DLBC', 'TCGA-ESCA', 'TCGA-GBM', 'TCGA-HNSC', 'TCGA-KICH', 'TCGA-KIRC', 'TCGA-KIRP', 'TCGA-LAML', 'TCGA-LGG', 'TCGA-LIHC', 'TCGA-LUAD', 'TCGA-LUSC', 'TCGA-MESO', 'TCGA-OV', 'TCGA-PAAD', 'TCGA-PCPG', 'TCGA-PRAD', 'TCGA-READ', 'TCGA-SARC', 'TCGA-SKCM', 'TCGA-STAD', 'TCGA-TGCT', 'TCGA-THCA', 'TCGA-THYM', 'TCGA-UCEC', 'TCGA-UCS', 'TCGA-UVM']
 GTEx_tissues = ['Adipose-Subcutaneous', 'Adipose-Visceral', 'Adrenal_Gland', 'Artery-Aorta','Artery-Coronary', 'Artery-Tibial', 'Bladder', 'Brain-Amygdala','Brain-Anterior_cingulate_cortex', 'Brain-Caudate', 'Brain-Cerebellar_Hemisphere', 'Brain-Cerebellum','Brain-Cortex','Brain-Frontal_Cortex', 'Brain-Hippocampus', 'Brain-Hypothalamus', 'Brain-Nucleus_accumbens', 'Brain-Putamen','Brain-Spinal_cord', 'Brain-Substantia_nigra', 'Breast-Mammary_Tissue', 'Cells-Cultured_fibroblasts', 'Cells-EBV-transformed_lymphocytes', 'Cervix-Ectocervix', 'Cervix-Endocervix', 'Colon-Sigmoid', 'Colon-Transverse','Esophagus-Gastroesophageal_Junction', 'Esophagus-Mucosa','Esophagus-Muscularis', 'Fallopian Tube', 'Heart-Atrial_Appendage', 'Heart-Left_Ventricle', 'Kidney-Cortex', 'Kidney-Medulla', 'Liver', 'Lung', 'Minor Salivary Gland', 'Muscle-Skeletal', 'Nerve-Tibial', 'Ovary', 'Pancreas', 'Pituitary', 'Prostate', 'Skin-Not_Sun_Exposed_Suprapubic', 'Skin-Sun_Exposed_Lower_leg','Small_Intestine-Terminal_Ileum', 'Spleen', 'Stomach', 'Testis', 'Thyroid', 'Uterus', 'Vagina', 'Whole Blood']
@@ -33,7 +29,7 @@ TCGA_idx = [[0], [1], [2], [0], [7], [9, 15], [3], [4], [6, 24], [8], [0], [0], 
 GO_path = 'GO_annotation/'
 Human_Clust_path = 'Human_ClustGO/'
 path_label = 'Labels/'
-path_norm = 'Normalized_data/Norm_sepTiss2/Norm_mean_All/'
+path_norm = 'Norm_mean_All/'
 T_path = 'TPM/TCGA_TPM2/'
 G_path = 'TPM/GTEx_TPM2/'
 
@@ -83,7 +79,6 @@ Calcualte distance <dis_hd> to cancer and healthy regions from chosen BP (T_BP)
 Tiss = 20
 CorCoef= pd.read_csv(Human_Clust_path + 'CorCoef/CorCoef_cbBP_mir_Prostate-PG_learn.csv', skiprows = None, sep = ',', header = 0)
 print(Human_Clust_path + 'CorCoef/CorCoef_cbBP_mir_Prostate-PG_learn.csv')
-
 
 pca = decomposition.PCA(n_components=5)
 Y = np.column_stack((CorCoef.values[:,4:9],CorCoef.values[:,14:19]))
@@ -185,7 +180,6 @@ atmp = pd.DataFrame(columns=['GO1','GO2','GO1_name','GO2_name','score_all','scor
 a = 0
 start_time = time.time()
 for Pair in T_BP:
-#for Pair in T_BP[:5]:
     a = a + 1
     if a % 1000==0:
         print(a)
