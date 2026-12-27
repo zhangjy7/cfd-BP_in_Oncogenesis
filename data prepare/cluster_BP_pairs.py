@@ -390,7 +390,7 @@ def run_combine(cfg, c):
     pv = pvalues(df, cfg['pvalue_method'])
     final = pd.concat([df, pv], axis=1)
     pv_tab = pd.concat([df[['BP_indexA', 'BP_indexB', 'BP_nameA', 'BP_nameB']], pv], axis=1)
-    if cfg['legacy_layout']:               # layout of the notebook: Clust (24 columns) + pVal (10 columns, ids repeated)
+    if cfg['legacy_layout']:             
         final = pd.concat([df, pv_tab], axis=1)
     out_csv = os.path.join(cfg['out_dir'], 'Human_ClustAll_mir.csv')
     final.to_csv(out_csv, index=False)
@@ -436,7 +436,7 @@ def main(argv=None):
     ap.add_argument('--max-genes', type=int, default=250, help='and at most this many genes (original: 250)')
     ap.add_argument('--dist-thresh', type=float, default=1e6, help='bp distance below which two genes are "close" (original: 1e6)')
     ap.add_argument('--pvalue-method', choices=['legacy', 'sf'], default='legacy',
-                    help='legacy = 1 - poisson.cdf (as in the notebook); sf = poisson.sf (same, but exact for tiny p-values)')
+                    help='legacy = 1 - poisson.cdf; sf = poisson.sf (same, but exact for tiny p-values)')
     ap.add_argument('--legacy-layout', action='store_true', help='Human_ClustAll_mir.csv with the 10 repeated pVal columns (34 columns)')
     ap.add_argument('--max-bp', type=int, default=None, help='only the first N BPs as BP A (for tests)')
     ap.add_argument('--force', action='store_true', help='recompute even if outputs exist')
